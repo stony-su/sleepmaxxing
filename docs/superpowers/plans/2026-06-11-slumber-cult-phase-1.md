@@ -1351,7 +1351,7 @@ Spec §5 data model, with decision #10's deltas. Generated Drift data classes ar
 
 **Drift datetime gotcha:** Drift stores `DateTime` as Unix seconds and reads them back as *local-flagged* `DateTime`s. The instant is preserved but the UTC flag is lost — every repository read must call `.toUtc()` before the value reaches domain code, or the wall-clock math in `SleepSession.experiencedStart` double-shifts.
 
-- [ ] **Step 1: Write the failing test and the test-DB helper**
+- [x] **Step 1: Write the failing test and the test-DB helper**
 
 ```dart
 // test/helpers/test_db.dart
@@ -1429,12 +1429,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 Run: `flutter test test/data/database_test.dart`
 Expected: FAIL — `lib/data/database.dart` doesn't exist.
 
-- [ ] **Step 3: Implement the database and run codegen**
+- [x] **Step 3: Implement the database and run codegen**
 
 ```dart
 // lib/data/database.dart
@@ -1505,7 +1505,7 @@ dart run build_runner build --delete-conflicting-outputs
 ```
 Expected: `Succeeded after Xs with N outputs` and `lib/data/database.g.dart` exists.
 
-- [ ] **Step 4: Run the test to verify it passes (Windows sqlite3.dll step if needed)**
+- [x] **Step 4: Run the test to verify it passes (Windows sqlite3.dll step if needed)**
 
 Run: `flutter test test/data/database_test.dart`
 
@@ -1513,7 +1513,7 @@ If it fails with `Failed to load dynamic library 'sqlite3.dll'`: download "Preco
 
 Expected: `All tests passed!`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add lib/data/database.dart lib/data/database.g.dart test/helpers/test_db.dart test/data/database_test.dart .gitignore
@@ -1532,7 +1532,7 @@ git commit -m "feat: add Drift database (sessions, colony, creatures, settings)"
 
 Repositories map Drift rows to domain entities (always `.toUtc()` on datetimes — see Task 9) and own all queries. `AlarmConfig` lives with the settings repository because it is pure persisted configuration.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```dart
 // test/data/repositories_test.dart
@@ -1687,12 +1687,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `flutter test test/data/repositories_test.dart`
 Expected: FAIL — repository files don't exist.
 
-- [ ] **Step 3: Implement the three repositories**
+- [x] **Step 3: Implement the three repositories**
 
 ```dart
 // lib/data/repositories/session_repository.dart
@@ -2013,12 +2013,12 @@ class SettingsRepository {
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `flutter test test/data/repositories_test.dart`
 Expected: `All tests passed!`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add lib/data/repositories test/data/repositories_test.dart
