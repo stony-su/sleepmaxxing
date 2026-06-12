@@ -105,7 +105,7 @@ docs/manual-testing/alarm-checklist.md
 **Files:**
 - Create: Flutter project files in the repo root (`pubspec.yaml`, `lib/main.dart`, `android/`, `ios/`, …)
 
-- [ ] **Step 1: Create the Flutter project in the existing repo root**
+- [x] **Step 1: Create the Flutter project in the existing repo root**
 
 Run:
 ```powershell
@@ -113,7 +113,7 @@ flutter create . --project-name slumber_cult --platforms=android,ios --empty
 ```
 Expected: ends with `All done!` and a `lib/main.dart` exists. (`--empty` gives a minimal main.dart instead of the counter demo.)
 
-- [ ] **Step 2: Add dependencies**
+- [x] **Step 2: Add dependencies**
 
 Run:
 ```powershell
@@ -122,7 +122,7 @@ flutter pub add --dev build_runner drift_dev sqlite3
 ```
 Expected: each command ends with `Changed N dependencies!`. (`sqlite3` dev dep is for running Drift tests on the Windows host — see Task 9.)
 
-- [ ] **Step 3: Verify the project analyzes and builds for tests**
+- [x] **Step 3: Verify the project analyzes and builds for tests**
 
 Run:
 ```powershell
@@ -130,7 +130,7 @@ flutter analyze
 ```
 Expected: `No issues found!`
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```powershell
 git add pubspec.yaml pubspec.lock lib android ios analysis_options.yaml .gitignore .metadata
@@ -151,7 +151,7 @@ git commit -m "chore: scaffold Flutter project with Phase 1 dependencies"
 
 These are pure Dart — zero Flutter imports anywhere under `lib/domain/`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```dart
 // test/domain/entities_test.dart
@@ -228,12 +228,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `flutter test test/domain/entities_test.dart`
 Expected: FAIL — compilation errors (`Error: Couldn't resolve the package 'slumber_cult'` paths / classes not defined).
 
-- [ ] **Step 3: Implement the entities**
+- [x] **Step 3: Implement the entities**
 
 ```dart
 // lib/domain/entities/score_breakdown.dart
@@ -390,12 +390,12 @@ class Creature {
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `flutter test test/domain/entities_test.dart`
 Expected: `All tests passed!`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add lib/domain/entities test/domain/entities_test.dart
@@ -412,7 +412,7 @@ git commit -m "feat: add domain entities (SleepSession, ScoreBreakdown, ColonySt
 
 Bedtimes straddle midnight; a plain average of 23:30 and 00:30 gives 12:00. Circular math fixes this (decision #11).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```dart
 // test/domain/circular_time_test.dart
@@ -451,12 +451,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `flutter test test/domain/circular_time_test.dart`
 Expected: FAIL — `circularMeanMinuteOfDay` not defined.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```dart
 // lib/domain/circular_time.dart
@@ -484,12 +484,12 @@ int circularDistanceMinutes(int a, int b) {
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `flutter test test/domain/circular_time_test.dart`
 Expected: `All tests passed!`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add lib/domain/circular_time.dart test/domain/circular_time_test.dart
@@ -506,7 +506,7 @@ git commit -m "feat: add circular minute-of-day math for bedtime consistency"
 
 Spec §2.1: duration 60 pts (`min(actual/goal, 1) * 60`), consistency 40 pts (full within ±45 min of the rolling average of the last ≤7 scored-night bedtimes, linear to 0 at ±3h), cold start (< 3 previous scored nights) = duration-only scaled to 100.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```dart
 // test/domain/sleep_score_engine_test.dart
@@ -635,12 +635,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `flutter test test/domain/sleep_score_engine_test.dart`
 Expected: FAIL — `SleepScoreEngine` not defined.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```dart
 // lib/domain/sleep_score_engine.dart
@@ -698,12 +698,12 @@ class SleepScoreEngine {
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `flutter test test/domain/sleep_score_engine_test.dart`
 Expected: `All tests passed!`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add lib/domain/sleep_score_engine.dart test/domain/sleep_score_engine_test.dart
@@ -720,7 +720,7 @@ git commit -m "feat: add SleepScoreEngine (duration + consistency + cold start)"
 
 Spec §2.2: `V' = 0.7·V + 0.3·S`, new users start at 70, bands Thriving/Content/Ailing/Fading. `series()` replays the EMA over a score history — the stats screen uses it to chart the vitality trend without storing history (Task 18).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```dart
 // test/domain/vitality_calculator_test.dart
@@ -769,12 +769,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `flutter test test/domain/vitality_calculator_test.dart`
 Expected: FAIL — `VitalityCalculator` not defined.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```dart
 // lib/domain/vitality_calculator.dart
@@ -809,12 +809,12 @@ class VitalityCalculator {
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `flutter test test/domain/vitality_calculator_test.dart`
 Expected: `All tests passed!`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add lib/domain/vitality_calculator.dart test/domain/vitality_calculator_test.dart
@@ -831,7 +831,7 @@ git commit -m "feat: add VitalityCalculator EMA, bands, and series replay"
 
 Spec §2.4 + decisions #5 and #6: XP per night = score; level thresholds 0/300/800/1500/2400; species unlock by level.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```dart
 // test/domain/temple_progression_test.dart
@@ -878,12 +878,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `flutter test test/domain/temple_progression_test.dart`
 Expected: FAIL — `TempleProgression` not defined.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```dart
 // lib/domain/temple_progression.dart
@@ -918,12 +918,12 @@ abstract final class TempleProgression {
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `flutter test test/domain/temple_progression_test.dart`
 Expected: `All tests passed!`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add lib/domain/temple_progression.dart test/domain/temple_progression_test.dart
@@ -942,7 +942,7 @@ The heart of the game layer (spec §2.2–2.4). One pure function takes the colo
 
 Processing order inside `applyNight`: vitality → devotion XP/level → blessing → return → arrival → departure. A creature arriving tonight is only an event (not yet in the input list), so it can never be picked as tonight's wanderer.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```dart
 // test/domain/colony_rules_test.dart
@@ -1082,12 +1082,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `flutter test test/domain/colony_rules_test.dart`
 Expected: FAIL — `ColonyRules` not defined.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```dart
 // lib/domain/colony_rules.dart
@@ -1221,12 +1221,12 @@ class ColonyRules {
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `flutter test test/domain/colony_rules_test.dart`
 Expected: `All tests passed!`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add lib/domain/colony_rules.dart test/domain/colony_rules_test.dart
@@ -1243,7 +1243,7 @@ git commit -m "feat: add ColonyRules (blessings, arrivals, departures, returns)"
 
 Spec §6: sessions under 30 minutes are false starts (discard, never score); durations cap at 14h (ask the user to trim the wake time).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```dart
 // test/domain/session_validation_test.dart
@@ -1281,12 +1281,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `flutter test test/domain/session_validation_test.dart`
 Expected: FAIL — `checkNightSession` not defined.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```dart
 // lib/domain/session_validation.dart
@@ -1324,12 +1324,12 @@ SessionCheck checkNightSession({
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `flutter test test/domain/session_validation_test.dart`
 Expected: `All tests passed!`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add lib/domain/session_validation.dart test/domain/session_validation_test.dart
