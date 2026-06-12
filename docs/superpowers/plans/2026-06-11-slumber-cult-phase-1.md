@@ -2042,7 +2042,7 @@ git commit -m "feat: add session, colony, and settings repositories"
 
 The router starts with inline `_StubScreen`s for Sleep/Stats/Library/Settings/Onboarding; later tasks replace each stub with the real screen (12: onboarding · 15: sleep · 18: stats · 21: library + settings).
 
-- [ ] **Step 1: Write the failing widget tests**
+- [x] **Step 1: Write the failing widget tests**
 
 ```dart
 // test/ui/app_shell_test.dart
@@ -2091,12 +2091,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `flutter test test/ui/app_shell_test.dart`
 Expected: FAIL — `providers.dart`, `router.dart`, `theme.dart` don't exist.
 
-- [ ] **Step 3: Implement theme, providers, nav, temple shell, router, main**
+- [x] **Step 3: Implement theme, providers, nav, temple shell, router, main**
 
 ```dart
 // lib/ui/theme.dart
@@ -2388,13 +2388,13 @@ class _SlumberCultAppState extends State<SlumberCultApp> {
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `flutter test test/ui/app_shell_test.dart`
 Expected: `All tests passed!`
 Also run: `flutter analyze` — Expected: `No issues found!`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add lib/ui lib/application/providers.dart lib/main.dart test/ui/app_shell_test.dart
@@ -2414,7 +2414,7 @@ git commit -m "feat: add app shell (theme, router, slim nav, temple placeholder)
 
 Spec §3.2: three steps under a minute, all skippable with defaults (goal 8h, bedtime 23:00, name "The Drowsing"), ending with the first Somnling arriving.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```dart
 // test/application/onboarding_service_test.dart
@@ -2509,12 +2509,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `flutter test test/application/onboarding_service_test.dart test/ui/onboarding_screen_test.dart`
 Expected: FAIL — `OnboardingService` and `OnboardingScreen` don't exist.
 
-- [ ] **Step 3: Implement service and screen, wire the route**
+- [x] **Step 3: Implement service and screen, wire the route**
 
 ```dart
 // lib/application/onboarding_service.dart
@@ -2690,13 +2690,13 @@ import 'onboarding/onboarding_screen.dart';
             builder: (_, __) => const OnboardingScreen()),
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `flutter test test/application/onboarding_service_test.dart test/ui/onboarding_screen_test.dart test/ui/app_shell_test.dart`
 Expected: the new tests pass; the Task-11 "new user lands on onboarding" test now fails on `find.text('Onboarding')` — update that expectation to `find.text('Next')` (the real screen), then re-run.
 Expected after the fix: `All tests passed!`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add lib/application/onboarding_service.dart lib/ui/onboarding lib/ui/router.dart test/application/onboarding_service_test.dart test/ui/onboarding_screen_test.dart test/ui/app_shell_test.dart
@@ -2713,7 +2713,7 @@ git commit -m "feat: add onboarding (goal, bedtime, cult name, first Somnling)"
 
 The orchestrator for "The Offering" (spec §3.3) and edge cases (§6): validates, scores, applies colony rules, persists, and returns a `MorningResult` for the Rite of Dawn UI. Naps (§3.7) and "log last night" (§6) run through the same service.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```dart
 // test/application/session_service_test.dart
@@ -2848,12 +2848,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `flutter test test/application/session_service_test.dart`
 Expected: FAIL — `SessionService` not defined.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```dart
 // lib/application/session_service.dart
@@ -3084,12 +3084,12 @@ final sessionServiceProvider = Provider((ref) => SessionService(
     ));
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `flutter test test/application/session_service_test.dart`
 Expected: `All tests passed!`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add lib/application/session_service.dart test/application/session_service_test.dart
