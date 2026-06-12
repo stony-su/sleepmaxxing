@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'onboarding/onboarding_screen.dart';
 import 'temple/slim_nav_bar.dart';
 import 'temple/temple_screen.dart';
 import 'theme.dart';
@@ -10,7 +11,7 @@ GoRouter buildRouter({required bool onboarded}) => GoRouter(
       routes: [
         GoRoute(
             path: '/onboarding',
-            builder: (_, _) => const _StubScreen('Onboarding')),
+            builder: (_, _) => const OnboardingScreen()),
         GoRoute(path: '/', builder: (_, _) => const TempleScreen()),
         GoRoute(
             path: '/sleep', builder: (_, _) => const _StubScreen('Sleep')),

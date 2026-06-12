@@ -38,6 +38,6 @@ void main() {
           theme: buildTheme(), routerConfig: buildRouter(onboarded: false)),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('Onboarding'), findsOneWidget); // stub until Task 12
+    expect(find.text('Next'), findsOneWidget); // the real onboarding screen
   });
 }
