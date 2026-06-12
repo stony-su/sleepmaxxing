@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'onboarding/onboarding_screen.dart';
+import 'sleep/sleep_tab_screen.dart';
+import 'sleep/sleeping_screen.dart';
 import 'temple/slim_nav_bar.dart';
 import 'temple/temple_screen.dart';
 import 'theme.dart';
@@ -13,8 +15,9 @@ GoRouter buildRouter({required bool onboarded}) => GoRouter(
             path: '/onboarding',
             builder: (_, _) => const OnboardingScreen()),
         GoRoute(path: '/', builder: (_, _) => const TempleScreen()),
+        GoRoute(path: '/sleep', builder: (_, _) => const SleepTabScreen()),
         GoRoute(
-            path: '/sleep', builder: (_, _) => const _StubScreen('Sleep')),
+            path: '/sleeping', builder: (_, _) => const SleepingScreen()),
         GoRoute(
             path: '/stats', builder: (_, _) => const _StubScreen('Stats')),
         GoRoute(
